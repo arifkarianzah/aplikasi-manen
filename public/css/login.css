@@ -1,0 +1,86 @@
+/* ================= BASE ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    height: 100vh;
+}
+
+/* ================= CARD ================= */
+.login-card {
+    width: 360px;
+    border-radius: 20px;
+    background: #020617;
+    color: #e2e8f0;
+    border: 1px solid #1e293b;
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* ================= LOGO ================= */
+.logo {
+    font-size: 40px;
+    color: #22c55e;
+}
+
+/* ================= TEXT ================= */
+.subtitle {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* ================= INPUT ================= */
+.form-control {
+    border-radius: 10px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #fff;
+    height: 45px;
+}
+
+.form-control:focus {
+    border-color: #22c55e;
+    box-shadow: 0 0 0 2px rgba(34,197,94,0.3);
+}
+
+/* ICON INPUT */
+.input-group-text {
+    background: #0f172a;
+    border: 1px solid #334155;
+    color: #94a3b8;
+    cursor: pointer;
+}
+
+/* ================= BUTTON ================= */
+.btn-login {
+    background: #22c55e;
+    border: none;
+    height: 45px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #16a34a;
+}
+
+/* ================= LINK ================= */
+a {
+    color: #22c55e;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

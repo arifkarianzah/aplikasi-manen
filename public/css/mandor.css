@@ -1,0 +1,129 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    padding: 20px;
+}
+
+.sidebar h4 {
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #374151;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+.sidebar i {
+    margin-right: 10px;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: 240px;
+    padding: 25px;
+}
+
+/* ================= TOP BAR ================= */
+.topbar {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+/* ================= CARD ================= */
+.card-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card-box:hover {
+    transform: translateY(-3px);
+}
+
+.card-box h6 {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.card-box h2 {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* ================= CARD SECTION ================= */
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+/* ================= TABLE ================= */
+.table {
+    background: white;
+}
+
+.table th {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* ================= INPUT ================= */
+.search-box {
+    max-width: 200px;
+}
+
+/* ================= BUTTON ================= */
+.btn {
+    border-radius: 8px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+    }
+}
+.avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}

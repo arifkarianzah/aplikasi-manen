@@ -1,0 +1,518 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ================= BODY ================= */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8fafc;
+    color: #111827;
+}
+
+/* ================= SCROLL ================= */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-thumb {
+    background: #cbd5f5;
+    border-radius: 10px;
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    background: #ffffff;
+    padding: 22px;
+    border-right: 1px solid #e5e7eb;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 700;
+    color: #6366f1;
+    margin-bottom: 30px;
+}
+
+/* MENU */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 14px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+    color: #374151;
+
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.sidebar a i {
+    width: 18px;
+}
+
+/* HOVER */
+.sidebar a:hover {
+    background: #eef2ff;
+    color: #4f46e5;
+}
+
+/* ACTIVE */
+.sidebar a.active {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    box-shadow: 0 6px 15px rgba(99,102,241,0.3);
+}
+
+/* LOGOUT */
+.logout {
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+/* ================= MAIN ================= */
+.main {
+    margin-left: 250px;
+    padding: 35px 40px;
+}
+
+/* ================= TITLE ================= */
+h4 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+small {
+    color: #6b7280;
+}
+
+/* ================= CARD ================= */
+.card {
+    border-radius: 18px;
+    background: white;
+    border: 1px solid #f1f5f9;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.03),
+        0 10px 25px rgba(0,0,0,0.05);
+
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* ================= FORM ================= */
+.form-control {
+    height: 45px;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.2);
+}
+
+/* ================= BUTTON ================= */
+.btn-primary {
+    height: 45px;
+    border-radius: 12px;
+    border: none;
+
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+
+    font-weight: 500;
+    letter-spacing: 0.3px;
+
+    transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(99,102,241,0.3);
+}
+
+/* ================= STAT ================= */
+.stat {
+    padding: 22px;
+    text-align: center;
+    border-radius: 18px;
+    background: #ffffff;
+
+    box-shadow:
+        0 4px 10px rgba(0,0,0,0.03),
+        0 10px 25px rgba(0,0,0,0.05);
+
+    transition: 0.25s;
+}
+
+.stat:hover {
+    transform: translateY(-4px);
+}
+
+/* ANGKA */
+.stat h5 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* LABEL */
+.stat h6 {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* ================= TABLE ================= */
+.table {
+    margin-top: 10px;
+}
+
+.table thead th {
+    font-size: 13px;
+    color: #64748b;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* ROW */
+.table tbody tr {
+    transition: 0.2s;
+}
+
+.table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ================= BUTTON AKSI ================= */
+.btn-warning {
+    background: #facc15;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+.btn-danger {
+    background: #ef4444;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+/* ================= CHART ================= */
+canvas {
+    max-height: 300px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+/* ================= ANIMASI MENU ================= */
+
+/* TRANSISI GLOBAL */
+.sidebar a {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.sidebar a:hover {
+    transform: translateX(6px);
+    background: #eef2ff;
+}
+
+/* ICON IKUT GERAK */
+.sidebar a:hover i {
+    transform: scale(1.2);
+    transition: 0.3s;
+}
+
+/* ACTIVE MENU (NYALA + NAIK) */
+.sidebar a.active {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    transform: translateX(5px);
+
+    box-shadow: 0 8px 20px rgba(99,102,241,0.4);
+}
+
+/* EFEK KLIK */
+.sidebar a:active {
+    transform: scale(0.97);
+}
+
+/* RIPPLE EFFECT (EFEK AIR) */
+.sidebar a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255,255,255,0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: 0.5s;
+}
+
+.sidebar a:active::after {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+}
+
+/* ================= LOGO ANIMASI ================= */
+.logo {
+    transition: 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    letter-spacing: 1px;
+}
+
+/* ================= LOGOUT ================= */
+.logout a:hover {
+    color: #ef4444 !important;
+    transform: translateX(5px);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7fb;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    background: #fff;
+    height: 100vh;
+    padding: 20px;
+    border-right: 1px solid #eee;
+}
+
+.sidebar .logo {
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    color: #333;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #f0f3ff;
+}
+
+.sidebar .active {
+    background: linear-gradient(45deg, #6a5cff, #4b3fff);
+    color: white;
+}
+
+/* MAIN */
+.main {
+    margin-left: 230px;
+    padding: 25px;
+}
+
+/* CARD */
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* STAT CARD */
+.stat-card {
+    padding: 20px;
+}
+
+.stat-card h6 {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card h4 {
+    font-weight: 600;
+}
+
+/* WARNA KHUSUS */
+.text-success {
+    color: #28a745 !important;
+}
+
+.text-primary {
+    color: #0d6efd !important;
+}
+
+.text-warning {
+    color: #f4a100 !important;
+}
+
+/* BUTTON */
+.btn-success {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+/* TABLE */
+.table {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #f1f3f7;
+}
+
+.table th {
+    font-size: 14px;
+    color: #666;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+/* EXPORT BUTTON */
+.btn-danger {
+    border-radius: 10px;
+}
+
+/* INPUT */
+input, select {
+    border-radius: 10px !important;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fb;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    height: 100vh;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #eee;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    color: #444;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #f0f3ff;
+}
+
+.sidebar .active {
+    background: linear-gradient(45deg,#6a5cff,#4b3fff);
+    color: white;
+}
+
+/* MAIN */
+.main {
+    margin-left: 230px;
+    padding: 25px;
+}
+
+/* CARD (PRO LOOK) */
+.card {
+    border-radius: 18px;
+    border: none;
+    background: #ffffff;
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.04),
+        0 2px 6px rgba(0,0,0,0.03);
+}
+
+/* CARD TITLE */
+.card small {
+    color: #888;
+    font-size: 13px;
+}
+
+/* ANGKA BESAR */
+.card h4 {
+    font-weight: 600;
+    margin-top: 5px;
+}
+
+/* BORDER ACCENT */
+.border-success { border-left: 4px solid #28c76f !important; }
+.border-danger { border-left: 4px solid #ea5455 !important; }
+.border-warning { border-left: 4px solid #ff9f43 !important; }
+.border-primary { border-left: 4px solid #7367f0 !important; }
+
+/* TABLE */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: #f6f8fc;
+    color: #555;
+}
+
+.table-hover tbody tr:hover {
+    background: #f0f4ff;
+    transition: 0.2s;
+}
+
+/* BUTTON */
+.btn {
+    border-radius: 10px;
+}
+
+/* TITLE */
+h4 {
+    font-weight: 600;
+    color: #333;
+}
+<table class="table table-hover align-middle">

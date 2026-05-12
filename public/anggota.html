@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Anggota</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/anggota.css">
+</head>
+
+<body>
+<div class="wrapper">
+    <div class="sidebar">
+        <h5 class="logo">Manen Kawan</h5>
+
+        <a class="active" data-section="berandaSection" onclick="showBeranda()"><i class="fas fa-home"></i> Beranda</a>
+        <a href="profile.html"><i class="fas fa-user"></i> Profil Saya</a>
+        <a data-section="simpananSection" onclick="showSimpanan()"><i class="fas fa-wallet"></i> Simpanan</a>
+        <a data-section="pinjamanSection" onclick="showPinjaman()"><i class="fas fa-hand-holding-dollar"></i> Pinjaman</a>
+        <a data-section="transaksiSection" onclick="showTransaksi()"><i class="fas fa-receipt"></i> Transaksi</a>
+        <a data-section="shuSection" onclick="showSHU()"><i class="fas fa-chart-bar"></i> SHU</a>
+
+        <div class="logout">
+            <a id="btnLogout"><i class="fas fa-sign-out-alt"></i> Keluar</a>
+        </div>
+    </div>
+
+    <main class="main" id="berandaSection">
+        <h4 class="mb-3">Input Panen Sawit</h4>
+
+        <div class="card p-3 mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label>Jumlah Janjang</label>
+                    <input type="number" id="jumlah" class="form-control" min="1">
+                </div>
+
+                <div class="col-md-4">
+                    <label>Harga / Janjang</label>
+                    <input type="number" id="harga" class="form-control" min="0">
+                </div>
+
+                <div class="col-md-4">
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggal" class="form-control">
+                </div>
+
+                <div class="col-md-12">
+                    <button class="btn btn-primary w-100" onclick="tambahData()">
+                        <i class="fas fa-save"></i> Simpan Data
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card stat">
+                    <h6>Hari Ini</h6>
+                    <h5 id="hariIni">0</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat">
+                    <h6>Bulan Ini</h6>
+                    <h5 id="bulanIni">0</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat">
+                    <h6>Total Janjang</h6>
+                    <h5 id="totalSemua">0</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat">
+                    <h6>Pendapatan Hari Ini</h6>
+                    <h5 id="pendapatanHari">Rp 0</h5>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-3 mb-4">
+            <h6>Riwayat Panen</h6>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Jumlah</th>
+                        <th>Harga</th>
+                        <th>Pendapatan</th>
+                        <th>Tanggal</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="dataAnggota"></tbody>
+            </table>
+        </div>
+
+        <div class="card p-3">
+            <h6>Grafik Panen</h6>
+            <canvas id="chart"></canvas>
+        </div>
+    </main>
+
+    <section id="simpananSection" style="display:none;" class="main">
+        <h4 class="mb-4">Simpanan Saya</h4>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm border-0">
+                    <h6>Total Simpanan</h6>
+                    <h4 id="totalSimpanan" class="text-success">Rp 0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm border-0">
+                    <h6>Simpanan Wajib</h6>
+                    <h4 id="simpananWajib" class="text-primary">Rp 0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3 shadow-sm border-0">
+                    <h6>Simpanan Sukarela</h6>
+                    <h4 id="simpananSukarela" class="text-warning">Rp 0</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-3 mb-4 shadow-sm border-0">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label>Jenis</label>
+                    <select id="jenis" class="form-control">
+                        <option value="Simpanan Wajib">Simpanan Wajib</option>
+                        <option value="Simpanan Sukarela">Simpanan Sukarela</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label>Jumlah</label>
+                    <input type="number" id="jumlahSimpanan" class="form-control" min="1">
+                </div>
+                <div class="col-md-4">
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggalSimpanan" class="form-control">
+                </div>
+                <div class="col-md-12">
+                    <button class="btn btn-success w-100" onclick="tambahSimpanan()">
+                        <i class="fas fa-plus"></i> Tambah Simpanan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-3 shadow-sm border-0">
+            <h6 class="mb-3">Riwayat Simpanan</h6>
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Jenis</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody id="tableSimpanan"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="pinjamanSection" style="display:none;" class="main">
+        <h4 class="mb-4">Pinjaman</h4>
+
+        <div class="card p-3 mb-4">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label>Jumlah Pinjaman</label>
+                    <input type="number" id="jumlahPinjaman" class="form-control" min="1">
+                </div>
+                <div class="col-md-6">
+                    <label>Tanggal</label>
+                    <input type="date" id="tanggalPinjaman" class="form-control">
+                </div>
+                <div class="col-md-12">
+                    <button class="btn btn-primary w-100" onclick="tambahPinjaman()">
+                        <i class="fas fa-plus"></i> Ajukan Pinjaman
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card p-3">
+            <h6>Riwayat Pinjaman</h6>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Jumlah</th>
+                        <th>Sisa</th>
+                    </tr>
+                </thead>
+                <tbody id="tablePinjaman"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="transaksiSection" style="display:none;" class="main">
+        <h4 class="mb-4">Transaksi</h4>
+        <div class="card p-3">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Tipe</th>
+                        <th>Keterangan</th>
+                        <th>Jumlah</th>
+                    </tr>
+                </thead>
+                <tbody id="tableTransaksi"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="shuSection" style="display:none;" class="main">
+        <h4 class="mb-4">SHU</h4>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h6>Simpanan Kamu</h6>
+                    <h4 id="shuTotalUser">Rp 0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h6>Total Simpanan</h6>
+                    <h4 id="shuTotalSemua">Rp 0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h6>Bagian SHU</h6>
+                    <h4 id="shuUser" class="text-success">Rp 0</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/api.js"></script>
+<script src="js/anggota.js"></script>
+</body>
+</html>
